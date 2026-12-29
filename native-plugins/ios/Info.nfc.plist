@@ -1,0 +1,20 @@
+<!--
+  Tambahkan key berikut ke dalam ios/App/App/Info.plist setelah `npx cap add ios`:
+-->
+<key>NFCReaderUsageDescription</key>
+<string>RekapTol memerlukan akses NFC untuk membaca nomor kartu dan saldo kartu e-Money Anda secara langsung.</string>
+<key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
+<array>
+  <!-- Mandiri e-Money -->
+  <string>0000000000000001</string>
+  <!-- BNI TapCash -->
+  <string>A000424E49100001</string>
+  <string>A000000000000001</string>
+  <!-- BCA Flazz Gen 2 -->
+  <string>A0000000180F0000018001</string>
+  <!-- BRI BRIZZI -->
+  <string>D2760000850101</string>
+  <string>A000000396564341</string>
+  <!-- JakCard -->
+  <string>A0000000041010</string>
+</array>

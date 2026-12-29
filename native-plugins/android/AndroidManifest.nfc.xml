@@ -1,0 +1,8 @@
+<!--
+  Tambahkan baris berikut ke android/app/src/main/AndroidManifest.xml
+  di dalam elemen <manifest> (sebelum <application>):
+-->
+<uses-permission android:name="android.permission.NFC" />
+<uses-feature
+    android:name="android.hardware.nfc"
+    android:required="false" />

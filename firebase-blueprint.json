@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "EMoneyCard": {
+      "title": "EMoneyCard",
+      "description": "Kartu e-money milik pengguna yang tersimpan di cloud.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "issuer": {
+          "type": "string",
+          "enum": ["BNI TapCash", "Mandiri e-Money", "BCA Flazz", "BRI BRIZZI", "JakCard"]
+        },
+        "cardNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "balance": {
+          "type": "number"
+        },
+        "lastScannedAt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "chipInfo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "label", "issuer", "cardNumber", "balance", "lastScannedAt", "chipInfo", "createdAt", "updatedAt"]
+    },
+    "TransactionItem": {
+      "title": "TransactionItem",
+      "description": "Transaksi tol, parkir, atau isi ulang kartu e-money milik pengguna (tanpa blob gambar mentah).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cardId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "timestamp": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "source": {
+          "type": "string",
+          "enum": ["Kartu", "Online"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Jalan tol", "Parkir", "Isi ulang", "Lainnya"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "balanceAfter": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "operator": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "photoCapturedAt": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "officialReceipt": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "cardId", "timestamp", "location", "source", "category", "amount", "balanceAfter", "createdAt", "updatedAt"]
+    },
+    "ReimburseReport": {
+      "title": "ReimburseReport",
+      "description": "Snapshot laporan PDF reimburse dengan ID QR pendek yang terverifikasi cloud dan status persetujuan Finance.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cardId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cardLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "cardIssuer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "cardLast4": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "employeeName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "dateFrom": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "dateTo": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "totalToll": {
+          "type": "number"
+        },
+        "totalParking": {
+          "type": "number"
+        },
+        "totalOther": {
+          "type": "number"
+        },
+        "totalReimburse": {
+          "type": "number"
+        },
+        "totalTopUp": {
+          "type": "number"
+        },
+        "lastBalance": {
+          "type": "number"
+        },
+        "txCount": {
+          "type": "number"
+        },
+        "receiptCount": {
+          "type": "number"
+        },
+        "allHash": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Draft", "Diajukan", "Disetujui", "Dibayar", "Ditolak"]
+        },
+        "approverName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "approverNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "items": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "cardId",
+        "cardLabel",
+        "cardIssuer",
+        "cardLast4",
+        "title",
+        "dateFrom",
+        "dateTo",
+        "totalToll",
+        "totalParking",
+        "totalOther",
+        "totalReimburse",
+        "totalTopUp",
+        "lastBalance",
+        "txCount",
+        "receiptCount",
+        "allHash",
+        "status",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/cards/{cardId}": {
+      "schema": { "$ref": "#/entities/EMoneyCard" },
+      "description": "Private e-money cards owned by userId."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/TransactionItem" },
+      "description": "Private toll, parking, and top-up transactions owned by userId."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReimburseReport" },
+      "description": "Immutable PDF reimburse audit snapshots verified via short QR ID, with Finance approval status."
+    }
+  }
+}

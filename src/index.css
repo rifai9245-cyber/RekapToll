@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-theme="clean-light"] {
+  --bg-canvas: #f8f9fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f4f9;
+  --bg-hover: #edf1f7;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-fg: #ffffff;
+  --cta-primary: #0f172a;
+  --cta-primary-hover: #1e293b;
+  --cta-primary-fg: #ffffff;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --warning: #b45309;
+  --pdf-accent: #1d4ed8;
+  color-scheme: light;
+}
+
+[data-theme="slate-dark"] {
+  --bg-canvas: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1a2335;
+  --bg-hover: #212c42;
+  --border-subtle: #243045;
+  --border-strong: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-hover: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-fg: #082f49;
+  --cta-primary: #38bdf8;
+  --cta-primary-hover: #7dd3fc;
+  --cta-primary-fg: #082f49;
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --warning: #fbbf24;
+  --pdf-accent: #0f172a;
+  color-scheme: dark;
+}
+
+[data-theme="corporate-navy"] {
+  --bg-canvas: #f2f4f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e8edf5;
+  --bg-hover: #dde5f0;
+  --border-subtle: #d5dfec;
+  --border-strong: #b8c7dc;
+  --text-primary: #102138;
+  --text-secondary: #3b4f6b;
+  --text-muted: #5c708c;
+  --accent: #1e3a5f;
+  --accent-hover: #152b47;
+  --accent-soft: #e6eef8;
+  --accent-fg: #ffffff;
+  --cta-primary: #1e3a5f;
+  --cta-primary-hover: #152b47;
+  --cta-primary-fg: #ffffff;
+  --success: #166534;
+  --success-soft: #ecfdf5;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --warning: #b45309;
+  --pdf-accent: #1e3a5f;
+  color-scheme: light;
+}
+
+[data-theme="emerald-bank"] {
+  --bg-canvas: #f4f7f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #e9f1ee;
+  --bg-hover: #dfebe7;
+  --border-subtle: #d3e2dc;
+  --border-strong: #b4cdc4;
+  --text-primary: #0d211a;
+  --text-secondary: #355248;
+  --text-muted: #567369;
+  --accent: #047857;
+  --accent-hover: #065f46;
+  --accent-soft: #e7f6f0;
+  --accent-fg: #ffffff;
+  --cta-primary: #064e3b;
+  --cta-primary-hover: #047857;
+  --cta-primary-fg: #ffffff;
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --warning: #b45309;
+  --pdf-accent: #047857;
+  color-scheme: light;
+}
+
+[data-theme="swiss-mono"] {
+  --bg-canvas: #f4f4f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ebebed;
+  --bg-hover: #e2e2e5;
+  --border-subtle: #dcdce0;
+  --border-strong: #b8b8c0;
+  --text-primary: #111113;
+  --text-secondary: #3f3f46;
+  --text-muted: #686872;
+  --accent: #18181b;
+  --accent-hover: #000000;
+  --accent-soft: #e4e4e7;
+  --accent-fg: #ffffff;
+  --cta-primary: #111113;
+  --cta-primary-hover: #27272a;
+  --cta-primary-fg: #ffffff;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --warning: #a16207;
+  --pdf-accent: #111113;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  [data-theme="slate-dark"] body {
+    letter-spacing: 0.008em;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+/* Print stylesheet: outputs only A4 report pages cleanly */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .a4-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

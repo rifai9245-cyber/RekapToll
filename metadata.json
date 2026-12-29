@@ -1,0 +1,6 @@
+{
+  "name": "RekapTol",
+  "description": "Aplikasi rekap transaksi tol dan parkir dari kartu e-money menjadi laporan PDF dan CSV siap reimburse dengan beberapa pilihan tema tampilan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
